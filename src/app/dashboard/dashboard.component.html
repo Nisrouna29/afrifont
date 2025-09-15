@@ -1,0 +1,317 @@
+<div id="header" class="glass-effect border-b border-white/20 relative z-50">
+    <div class="max-w-7xl mx-auto px-6 py-5">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 gradient-bg rounded-xl flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-font text-xl text-white"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-gray-900">AfriFont Dashboard</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center space-x-3">
+                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-3.jpg" class="w-10 h-10 rounded-full border-2 border-white shadow-lg" alt="Profile">
+                    <div class="text-sm">
+                        <div class="font-semibold text-gray-900">John Doe</div>
+                        <div class="text-gray-500">Designer</div>
+                    </div>
+                </div>
+                <button class="p-2 text-gray-400 hover:text-gray-600 transition-colors">
+                    <i class="fa-solid fa-bell text-lg"></i>
+                </button>
+                <button class="p-2 text-gray-400 hover:text-gray-600 transition-colors" (click)="logout()">
+                    <i class="fa-solid fa-sign-out-alt text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="flex">
+    <aside id="sidebar" class="w-64 bg-white shadow-lg h-screen sticky top-0">
+        <div class="p-6">
+            <nav class="space-y-2">
+                <button
+                    [class]="activeSidebarItem === 'profile' ? 'sidebar-active w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all' : 'w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-100 transition-all'"
+                    (click)="setActiveSidebarItem('profile')">
+                    <i class="fa-solid fa-user text-lg"></i>
+                    <span class="font-medium">Profile Settings</span>
+                </button>
+                <button
+                    [class]="activeSidebarItem === 'upload' ? 'sidebar-active w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all' : 'w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-100 transition-all'"
+                    (click)="setActiveSidebarItem('upload')">
+                    <i class="fa-solid fa-upload text-lg"></i>
+                    <span class="font-medium">Upload Icon</span>
+                </button>
+                <button
+                    [class]="activeSidebarItem === 'icons' ? 'sidebar-active w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all' : 'w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-100 transition-all'"
+                    (click)="setActiveSidebarItem('icons')">
+                    <i class="fa-solid fa-folder text-lg"></i>
+                    <span class="font-medium">My Icons</span>
+                </button>
+            </nav>
+        </div>
+    </aside>
+
+    <main id="main-content" class="flex-1 p-8">
+        <!-- Profile Section -->
+        <div id="profile-section" [class.hidden]="activeSidebarItem !== 'profile'">
+            <div class="max-w-4xl">
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-8">Profile Settings</h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-1">
+                            <div class="text-center">
+                                <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-3.jpg" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-gray-100 shadow-lg" alt="Profile">
+                                <button class="btn-hover px-6 py-2 gradient-bg text-white rounded-xl font-medium shadow-lg">
+                                    Change Photo
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-2">
+                            <form class="space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-semibold text-gray-700 mb-2">First Name</label>
+                                        <input type="text" value="John" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-afri-orange transition-all">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold text-gray-700 mb-2">Last Name</label>
+                                        <input type="text" value="Doe" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-afri-orange transition-all">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                                    <input type="email" value="john.doe@example.com" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-afri-orange transition-all">
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Bio</label>
+                                    <textarea rows="4" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-afri-orange transition-all" placeholder="Tell us about yourself..."></textarea>
+                                </div>
+
+                                <div class="flex justify-end space-x-4">
+                                    <button type="button" class="px-6 py-3 border-2 border-gray-200 rounded-xl text-gray-600 hover:bg-gray-50 font-medium transition-all">
+                                        Cancel
+                                    </button>
+                                    <button type="submit" class="btn-hover px-6 py-3 gradient-bg text-white rounded-xl font-medium shadow-lg">
+                                        Save Changes
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Section -->
+        <div id="upload-section" [class.hidden]="activeSidebarItem !== 'upload'">
+            <div class="max-w-4xl">
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-8">Upload New Icon</h2>
+
+                    <form class="space-y-8">
+                        <div
+                            id="upload-zone"
+                            [class]="isDragOver ? 'upload-zone dragover rounded-xl p-12 text-center' : 'upload-zone rounded-xl p-12 text-center'"
+                            (dragover)="onDragOver($event)"
+                            (dragleave)="onDragLeave($event)"
+                            (drop)="onDrop($event)"
+                            (click)="triggerFileInput()">
+                            <div class="space-y-4">
+                                <div class="w-16 h-16 gradient-bg rounded-2xl flex items-center justify-center mx-auto">
+                                    <i class="fa-solid fa-cloud-upload-alt text-2xl text-white"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Drop your icon here</h3>
+                                    <p class="text-gray-500 mb-4">or click to browse files</p>
+                                    <p class="text-sm text-gray-400">SVG, PNG, JPG up to 10MB</p>
+                                </div>
+                                <input type="file" id="file-input" class="hidden" accept=".svg,.png,.jpg,.jpeg" (change)="onFileSelected($event)">
+                                <button type="button" class="btn-hover px-6 py-3 gradient-bg text-white rounded-xl font-medium shadow-lg">
+                                    Choose File
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Icon Title</label>
+                                <input type="text" placeholder="Enter icon title" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-afri-orange transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Category</label>
+                                <select class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-afri-orange transition-all">
+                                    <option>Select category</option>
+                                    <option>African Culture</option>
+                                    <option>Traditional Art</option>
+                                    <option>Modern Design</option>
+                                    <option>Symbols</option>
+                                    <option>Animals</option>
+                                    <option>Nature</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Description</label>
+                            <textarea rows="4" placeholder="Describe your icon and its cultural significance..." class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-afri-orange transition-all"></textarea>
+                        </div>
+
+                        <div class="border-t pt-6">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Tags</h3>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-3 py-1 bg-afri-orange text-white rounded-full text-sm">african</span>
+                                <span class="px-3 py-1 bg-afri-orange text-white rounded-full text-sm">traditional</span>
+                                <span class="px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm">culture</span>
+                            </div>
+                            <input type="text" placeholder="Add tags separated by commas" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-afri-orange transition-all">
+                        </div>
+
+                        <div class="flex justify-end space-x-4">
+                            <button type="button" class="px-6 py-3 border-2 border-gray-200 rounded-xl text-gray-600 hover:bg-gray-50 font-medium transition-all">
+                                Save as Draft
+                            </button>
+                            <button type="submit" class="btn-hover px-8 py-3 gradient-bg text-white rounded-xl font-medium shadow-lg">
+                                Upload Icon
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Icons Section -->
+        <div id="my-icons-section" [class.hidden]="activeSidebarItem !== 'icons'">
+            <div class="max-w-7xl">
+                <div class="mb-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-3xl font-bold text-gray-900">My Icons</h2>
+                            <p class="text-gray-600 mt-2">Manage and organize your uploaded icons</p>
+                        </div>
+                        <button class="btn-hover px-6 py-3 gradient-bg text-white rounded-xl font-medium shadow-lg flex items-center space-x-2" (click)="uploadNewIcon()">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Upload New Icon</span>
+                        </button>
+                    </div>
+
+
+                    <div id="filters-toolbar" class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+                        <div class="flex items-center justify-between flex-wrap gap-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="relative">
+                                    <i class="fa-solid fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                    <input type="text" placeholder="Search icons..." class="pl-12 pr-4 py-3 w-80 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-afri-orange transition-all">
+                                </div>
+                                <select class="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-afri-orange transition-all">
+                                    <option>All Categories</option>
+                                    <option>African Culture</option>
+                                    <option>Traditional Art</option>
+                                    <option>Modern Design</option>
+                                    <option>Symbols</option>
+                                    <option>Animals</option>
+                                    <option>Nature</option>
+                                </select>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button
+                                    [class]="viewMode === 'grid' ? 'filter-active px-4 py-2 rounded-lg font-medium text-sm' : 'px-4 py-2 rounded-lg font-medium text-sm text-gray-600 hover:bg-gray-100'"
+                                    (click)="setViewMode('grid')">
+                                    <i class="fa-solid fa-th-large mr-2"></i>Grid
+                                </button>
+                                <button
+                                    [class]="viewMode === 'list' ? 'filter-active px-4 py-2 rounded-lg font-medium text-sm' : 'px-4 py-2 rounded-lg font-medium text-sm text-gray-600 hover:bg-gray-100'"
+                                    (click)="setViewMode('list')">
+                                    <i class="fa-solid fa-list mr-2"></i>List
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="stats-overview" class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white rounded-2xl shadow-lg p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm font-medium">Total Icons</p>
+                                    <p class="text-2xl font-bold text-gray-900 mt-1">{{ totalIcons }}</p>
+                                </div>
+                                <div class="w-12 h-12 bg-afri-orange/10 rounded-xl flex items-center justify-center">
+                                    <i class="fa-solid fa-folder text-afri-orange text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-lg p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm font-medium">Downloads</p>
+                                    <p class="text-2xl font-bold text-gray-900 mt-1">{{ totalDownloads | number }}</p>
+                                </div>
+                                <div class="w-12 h-12 bg-afri-green/10 rounded-xl flex items-center justify-center">
+                                    <i class="fa-solid fa-download text-afri-green text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-lg p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm font-medium">Likes</p>
+                                    <p class="text-2xl font-bold text-gray-900 mt-1">{{ totalLikes | number }}</p>
+                                </div>
+                                <div class="w-12 h-12 bg-afri-yellow/10 rounded-xl flex items-center justify-center">
+                                    <i class="fa-solid fa-heart text-afri-yellow text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-lg p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm font-medium">Revenue</p>
+                                    <p class="text-2xl font-bold text-gray-900 mt-1">${{ totalRevenue | number }}</p>
+                                </div>
+                                <div class="w-12 h-12 bg-afri-blue/10 rounded-xl flex items-center justify-center">
+                                    <i class="fa-solid fa-dollar-sign text-afri-blue text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div id="icons-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <div class="icon-card bg-white rounded-2xl shadow-lg overflow-hidden" *ngFor="let icon of myIcons">
+                        <div class="p-6">
+                            <div class="w-20 h-20 bg-white border-2 border-gray-200 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                <i [class]="icon.iconClass + ' text-3xl'" style="color: rgb(255 107 53 / var(--tw-text-opacity, 1))"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 text-center mb-2">{{ icon.name }}</h3>
+                            <p class="text-sm text-gray-500 text-center mb-4">{{ icon.description.split('.')[0] }}</p>
+                            <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                                <span class="flex items-center"><i class="fa-solid fa-download mr-1"></i> {{ icon.downloads | number }}</span>
+                                <span class="flex items-center"><i class="fa-solid fa-heart mr-1"></i> {{ getLikesCount(icon.downloads) | number }}</span>
+                                <span class="flex items-center"><i class="fa-solid fa-eye mr-1"></i> {{ getViewsCount(icon.downloads) | number }}</span>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="flex-1 px-3 py-2 bg-afri-orange text-white rounded-lg text-sm font-medium hover:bg-afri-orange/90 transition-colors" (click)="editIcon(icon.id)">
+                                    <i class="fa-solid fa-edit mr-1"></i> Edit
+                                </button>
+                                <button class="px-3 py-2 border border-gray-200 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 transition-colors" (click)="deleteIcon(icon.id)">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="pagination" class="flex justify-center mt-12">
+                    <div class="flex items-center space-x-2">
+                        <!-- Pagination will be implemented here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

@@ -1,0 +1,131 @@
+<div id="header" class="glass-effect border-b border-white/20 sticky top-0 z-50 shadow-lg">
+    <div class="max-w-7xl mx-auto px-6 py-5">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-8">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 gradient-bg rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-font text-xl text-white"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gradient-dark">AfriFont</h1>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <span class="text-neutral-700 hover:text-afri-orange cursor-pointer font-medium transition-colors">Icons</span>
+                    <span class="text-neutral-700 hover:text-afri-orange cursor-pointer font-medium transition-colors">Collections</span>
+                    <span class="text-neutral-700 hover:text-afri-orange cursor-pointer font-medium transition-colors">Premium</span>
+                </nav>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="px-6 py-2.5 border-2 border-neutral-200 rounded-xl text-neutral-700 hover:border-afri-orange hover:text-afri-orange font-medium transition-all" (click)="navigateToDashboard()">Dashboard</button>
+                <button class="px-6 py-2.5 gradient-bg text-white rounded-xl hover:shadow-lg font-medium transition-all transform hover:scale-105" (click)="navigateToAuth()">Sign In</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main id="main-content" class="max-w-7xl mx-auto px-6 py-12">
+    <div id="hero-section" class="text-center mb-16">
+        <div class="inline-block px-4 py-2 bg-gradient-to-r from-afri-orange/10 to-afri-yellow/10 rounded-full mb-6">
+            <span class="text-afri-orange font-semibold text-sm">✨ Celebrating African Heritage</span>
+        </div>
+        <h1 class="text-6xl font-bold text-neutral-900 mb-6 leading-tight">
+            Discover <span class="text-gradient-dark">African-Inspired</span> Icons
+        </h1>
+        <p class="text-xl text-neutral-600 mb-12 max-w-2xl mx-auto leading-relaxed">Download premium icons celebrating the rich culture, heritage, and artistic traditions of Africa</p>
+
+        <div class="max-w-3xl mx-auto">
+            <div class="relative group">
+                <input type="text" placeholder="Search thousands of cultural icons..." class="search-glow w-full px-8 py-6 text-lg border-2 border-neutral-200 rounded-2xl focus:outline-none focus:border-afri-orange transition-all pl-16 shadow-lg">
+                <i class="fa-solid fa-magnifying-glass absolute left-6 top-1/2 transform -translate-y-1/2 text-afri-orange text-xl"></i>
+                <div class="absolute right-4 top-1/2 transform -translate-y-1/2">
+                    <kbd class="px-3 py-1 bg-neutral-100 rounded-lg text-sm text-neutral-500">⌘K</kbd>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="filters-section" class="mb-12">
+        <div class="flex flex-wrap items-center gap-4">
+            <span class="text-neutral-800 font-semibold text-lg">Categories:</span>
+            <button class="category-btn px-6 py-3 gradient-bg text-white rounded-xl font-medium shadow-lg">All</button>
+            <button class="category-btn px-6 py-3 bg-white border-2 border-neutral-200 rounded-xl text-neutral-700 hover:border-afri-orange hover:text-afri-orange font-medium shadow-sm">Culture</button>
+            <button class="category-btn px-6 py-3 bg-white border-2 border-neutral-200 rounded-xl text-neutral-700 hover:border-afri-green hover:text-afri-green font-medium shadow-sm">Animals</button>
+            <button class="category-btn px-6 py-3 bg-white border-2 border-neutral-200 rounded-xl text-neutral-700 hover:border-afri-yellow hover:text-afri-yellow font-medium shadow-sm">Patterns</button>
+            <button class="category-btn px-6 py-3 bg-white border-2 border-neutral-200 rounded-xl text-neutral-700 hover:border-afri-blue hover:text-afri-blue font-medium shadow-sm">Music</button>
+            <button class="category-btn px-6 py-3 bg-white border-2 border-neutral-200 rounded-xl text-neutral-700 hover:border-afri-orange hover:text-afri-orange font-medium shadow-sm">Art</button>
+        </div>
+    </div>
+
+    <div id="icons-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-8">
+        <div class="icon-hover group bg-white border border-neutral-200 rounded-2xl p-8 cursor-pointer shadow-lg"
+             *ngFor="let icon of icons"
+             (click)="navigateToIcon(icon.id)">
+            <div class="bg-gradient-to-br from-afri-orange/10 to-afri-orange/5 rounded-2xl p-6 mb-4 flex items-center justify-center h-20">
+                <i [class]="icon.iconClass + ' text-3xl text-afri-orange'"></i>
+            </div>
+            <p class="text-sm text-neutral-800 text-center font-medium">{{ icon.name }}</p>
+        </div>
+    </div>
+
+    <div id="pagination" class="flex justify-center mt-16">
+        <div class="flex space-x-3">
+            <button class="px-4 py-3 border-2 border-neutral-200 rounded-xl text-neutral-700 hover:border-afri-orange hover:text-afri-orange transition-all shadow-sm">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button class="px-5 py-3 gradient-bg text-white rounded-xl shadow-lg font-medium">1</button>
+            <button class="px-5 py-3 border-2 border-neutral-200 rounded-xl text-neutral-700 hover:border-afri-orange hover:text-afri-orange transition-all shadow-sm font-medium">2</button>
+            <button class="px-5 py-3 border-2 border-neutral-200 rounded-xl text-neutral-700 hover:border-afri-orange hover:text-afri-orange transition-all shadow-sm font-medium">3</button>
+            <button class="px-4 py-3 border-2 border-neutral-200 rounded-xl text-neutral-700 hover:border-afri-orange hover:text-afri-orange transition-all shadow-sm">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</main>
+
+<footer id="footer" class="bg-white border-t border-neutral-200 mt-20">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div>
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-10 h-10 gradient-bg rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-font text-xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gradient-dark">AfriFont</h3>
+                </div>
+                <p class="text-neutral-600 leading-relaxed">Celebrating African culture through beautiful icons and design elements that honor our rich heritage.</p>
+            </div>
+            <div>
+                <h4 class="text-neutral-900 font-semibold mb-6">Resources</h4>
+                <ul class="space-y-3">
+                    <li><span class="text-neutral-600 hover:text-afri-orange cursor-pointer transition-colors">Icon Library</span></li>
+                    <li><span class="text-neutral-600 hover:text-afri-orange cursor-pointer transition-colors">Collections</span></li>
+                    <li><span class="text-neutral-600 hover:text-afri-orange cursor-pointer transition-colors">API</span></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-neutral-900 font-semibold mb-6">Support</h4>
+                <ul class="space-y-3">
+                    <li><span class="text-neutral-600 hover:text-afri-orange cursor-pointer transition-colors">Help Center</span></li>
+                    <li><span class="text-neutral-600 hover:text-afri-orange cursor-pointer transition-colors">Contact</span></li>
+                    <li><span class="text-neutral-600 hover:text-afri-orange cursor-pointer transition-colors">License</span></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-neutral-900 font-semibold mb-6">Follow Us</h4>
+                <div class="flex space-x-4">
+                    <span class="w-12 h-12 bg-neutral-100 rounded-xl flex items-center justify-center text-neutral-600 hover:bg-afri-orange hover:text-white cursor-pointer transition-all">
+                        <i class="fa-brands fa-twitter text-xl"></i>
+                    </span>
+                    <span class="w-12 h-12 bg-neutral-100 rounded-xl flex items-center justify-center text-neutral-600 hover:bg-afri-orange hover:text-white cursor-pointer transition-all">
+                        <i class="fa-brands fa-instagram text-xl"></i>
+                    </span>
+                    <span class="w-12 h-12 bg-neutral-100 rounded-xl flex items-center justify-center text-neutral-600 hover:bg-afri-orange hover:text-white cursor-pointer transition-all">
+                        <i class="fa-brands fa-github text-xl"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-neutral-200 mt-12 pt-8 text-center text-neutral-600">
+            <p>© 2025 AfriFont. All rights reserved. Made with ❤️ for African culture.</p>
+        </div>
+    </div>
+</footer>

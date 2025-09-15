@@ -1,0 +1,175 @@
+<div class="floating-elements absolute top-20 left-20 w-32 h-32 bg-white/10 rounded-full"></div>
+<div class="floating-elements absolute top-40 right-32 w-24 h-24 bg-white/10 rounded-full" style="animation-delay: -2s;"></div>
+<div class="floating-elements absolute bottom-32 left-40 w-40 h-40 bg-white/10 rounded-full" style="animation-delay: -4s;"></div>
+<div class="floating-elements absolute bottom-20 right-20 w-28 h-28 bg-white/10 rounded-full" style="animation-delay: -3s;"></div>
+
+<div id="header" class="glass-effect border-b border-white/20 relative z-50">
+    <div class="max-w-7xl mx-auto px-6 py-5">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-white/20 backdrop-blur-lg rounded-xl flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-font text-xl text-white"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-white">AfriFont</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="px-6 py-2.5 border-2 border-white/30 rounded-xl text-white hover:bg-white/10 font-medium transition-all" (click)="goHome()">
+                    <i class="fa-solid fa-home mr-2"></i>Home
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main id="main-content" class="flex items-center justify-center min-h-screen py-12 px-6">
+    <div id="auth-container" class="w-full max-w-md">
+        <div class="auth-card rounded-3xl shadow-2xl p-8 relative">
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 gradient-bg rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <i class="fa-solid fa-font text-2xl text-white"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-neutral-900 mb-2">Welcome to AfriFont</h2>
+                <p class="text-neutral-600">Join our community celebrating African heritage</p>
+            </div>
+
+            <div id="auth-tabs" class="flex bg-neutral-100 rounded-2xl p-1 mb-8">
+                <button
+                    [class]="activeTab === 'signin' ? 'tab-active flex-1 py-3 px-6 rounded-xl font-medium text-center transition-all' : 'flex-1 py-3 px-6 rounded-xl font-medium text-center text-neutral-600 hover:text-neutral-900 transition-all'"
+                    (click)="setActiveTab('signin')">
+                    Sign In
+                </button>
+                <button
+                    [class]="activeTab === 'signup' ? 'tab-active flex-1 py-3 px-6 rounded-xl font-medium text-center transition-all' : 'flex-1 py-3 px-6 rounded-xl font-medium text-center text-neutral-600 hover:text-neutral-900 transition-all'"
+                    (click)="setActiveTab('signup')">
+                    Sign Up
+                </button>
+            </div>
+
+            <div id="signin-form" [class.hidden]="activeTab !== 'signin'">
+                <form class="space-y-6" (ngSubmit)="onSubmit('signin')">
+                    <div>
+                        <label class="block text-sm font-semibold text-neutral-700 mb-2">Email Address</label>
+                        <div class="relative">
+                            <input type="email" class="input-glow w-full px-4 py-4 pl-12 border-2 border-neutral-200 rounded-xl focus:outline-none focus:border-afri-orange transition-all" placeholder="Enter your email">
+                            <i class="fa-solid fa-envelope absolute left-4 top-1/2 transform -translate-y-1/2 text-neutral-400"></i>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-neutral-700 mb-2">Password</label>
+                        <div class="relative">
+                            <input #passwordInput type="password" class="input-glow w-full px-4 py-4 pl-12 pr-12 border-2 border-neutral-200 rounded-xl focus:outline-none focus:border-afri-orange transition-all" placeholder="Enter your password">
+                            <i class="fa-solid fa-lock absolute left-4 top-1/2 transform -translate-y-1/2 text-neutral-400"></i>
+                            <button type="button" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-neutral-400 hover:text-neutral-600" (click)="togglePasswordVisibility(passwordInput, $event)">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="w-4 h-4 text-afri-orange border-neutral-300 rounded focus:ring-afri-orange">
+                            <span class="ml-2 text-sm text-neutral-600">Remember me</span>
+                        </label>
+                        <span class="text-sm text-afri-orange hover:text-afri-orange/80 font-medium cursor-pointer">Forgot password?</span>
+                    </div>
+
+                    <button type="submit" class="btn-hover w-full gradient-bg text-white py-4 rounded-xl font-semibold shadow-lg">
+                        Sign In
+                    </button>
+                </form>
+
+                <div class="mt-8">
+                    <div class="relative">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-neutral-200"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-4 bg-white text-neutral-500">Or continue with</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 grid grid-cols-2 gap-4">
+                        <button class="btn-hover flex items-center justify-center px-4 py-3 border-2 border-neutral-200 rounded-xl hover:border-neutral-300 transition-all">
+                            <i class="fa-brands fa-google text-red-500 text-lg"></i>
+                        </button>
+                        <button class="btn-hover flex items-center justify-center px-4 py-3 border-2 border-neutral-200 rounded-xl hover:border-neutral-300 transition-all">
+                            <i class="fa-brands fa-facebook text-blue-600 text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="signup-form" [class.hidden]="activeTab !== 'signup'">
+                <form class="space-y-6" (ngSubmit)="onSubmit('signup')">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-neutral-700 mb-2">First Name</label>
+                            <input type="text" class="input-glow w-full px-4 py-4 border-2 border-neutral-200 rounded-xl focus:outline-none focus:border-afri-orange transition-all" placeholder="First name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-neutral-700 mb-2">Last Name</label>
+                            <input type="text" class="input-glow w-full px-4 py-4 border-2 border-neutral-200 rounded-xl focus:outline-none focus:border-afri-orange transition-all" placeholder="Last name">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-neutral-700 mb-2">Email Address</label>
+                        <div class="relative">
+                            <input type="email" class="input-glow w-full px-4 py-4 pl-12 border-2 border-neutral-200 rounded-xl focus:outline-none focus:border-afri-orange transition-all" placeholder="Enter your email">
+                            <i class="fa-solid fa-envelope absolute left-4 top-1/2 transform -translate-y-1/2 text-neutral-400"></i>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-neutral-700 mb-2">Password</label>
+                        <div class="relative">
+                            <input #signupPasswordInput type="password" class="input-glow w-full px-4 py-4 pl-12 pr-12 border-2 border-neutral-200 rounded-xl focus:outline-none focus:border-afri-orange transition-all" placeholder="Create password">
+                            <i class="fa-solid fa-lock absolute left-4 top-1/2 transform -translate-y-1/2 text-neutral-400"></i>
+                            <button type="button" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-neutral-400 hover:text-neutral-600" (click)="togglePasswordVisibility(signupPasswordInput, $event)">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-neutral-700 mb-2">Confirm Password</label>
+                        <div class="relative">
+                            <input type="password" class="input-glow w-full px-4 py-4 pl-12 border-2 border-neutral-200 rounded-xl focus:outline-none focus:border-afri-orange transition-all" placeholder="Confirm password">
+                            <i class="fa-solid fa-lock absolute left-4 top-1/2 transform -translate-y-1/2 text-neutral-400"></i>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <input type="checkbox" class="w-4 h-4 text-afri-orange border-neutral-300 rounded focus:ring-afri-orange mt-1">
+                        <span class="ml-2 text-sm text-neutral-600">I agree to the <span class="text-afri-orange hover:text-afri-orange/80 font-medium cursor-pointer">Terms of Service</span> and <span class="text-afri-orange hover:text-afri-orange/80 font-medium cursor-pointer">Privacy Policy</span></span>
+                    </div>
+
+                    <button type="submit" class="btn-hover w-full gradient-bg text-white py-4 rounded-xl font-semibold shadow-lg">
+                        Create Account
+                    </button>
+                </form>
+
+                <div class="mt-8">
+                    <div class="relative">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-neutral-200"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-4 bg-white text-neutral-500">Or continue with</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 grid grid-cols-2 gap-4">
+                        <button class="btn-hover flex items-center justify-center px-4 py-3 border-2 border-neutral-200 rounded-xl hover:border-neutral-300 transition-all">
+                            <i class="fa-brands fa-google text-red-500 text-lg"></i>
+                        </button>
+                        <button class="btn-hover flex items-center justify-center px-4 py-3 border-2 border-neutral-200 rounded-xl hover:border-neutral-300 transition-all">
+                            <i class="fa-brands fa-facebook text-blue-600 text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
